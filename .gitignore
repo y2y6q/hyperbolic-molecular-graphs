@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+
+# Generated figures: rebuild with `python make_figures.py`
+# (and `MF_LANG=zh python make_figures.py` for the Chinese set)
+fig/
+fig_zh/
+math_png/
+
+# LaTeX render cache: rebuilt on demand by texmath.py
+tex_png/
+
+# Slide renders: rebuild with `powershell -File render.ps1`
+final_png/
+final_png_zh/
+
+# Uncompressed Tox21 table: re-extracted from data/tox21.csv.gz
+data/tox21.csv
+
+# Collected build strings: rebuild with `python collect_strings.py`
+strings.json
+
+# Superseded drafts
+old/
+
+# Scratch
+_chk.txt
+*.bak

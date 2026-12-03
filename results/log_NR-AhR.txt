@@ -1,0 +1,62 @@
+﻿task NR-AhR: 500 molecules sampled, 65 positive (13.0%)
+
+[A] effect of k on graph structure
+  k=3   nodes=500 edges=1137 comps=1 lcc=500 (100%) diam=11
+  k=5   nodes=500 edges=1875 comps=1 lcc=500 (100%) diam=7
+  k=10  nodes=500 edges=3727 comps=1 lcc=500 (100%) diam=5
+  k=20  nodes=500 edges=7404 comps=1 lcc=500 (100%) diam=4
+
+working graph: 500 nodes, 1875 edges, diameter 7, 65 positive (13.0%)
+
+[B] Gromov four-point delta
+  molecule graph : delta_max=2.50  diam=7  delta/diam=0.357  frac(delta=0)=0.39
+  balanced_tree_b3_h5  delta_max=0.00  diam=10  delta/diam=0.000
+  cycle_200            delta_max=50.00  diam=100  delta/diam=0.500
+  grid_16x16           delta_max=13.00  diam=30  delta/diam=0.433
+
+[C] distance fitting
+  dim=2   euclidean   stress=0.3352  spearman=0.621  K(C=0)=47.75  inversions=0.203
+  dim=2   hyperbolic  stress=0.2008  spearman=0.613  K(C=0)=25.15  inversions=0.211
+  dim=5   euclidean   stress=0.1791  spearman=0.754  K(C=0)=16.91  inversions=0.133
+  dim=5   hyperbolic  stress=0.1565  spearman=0.765  K(C=0)=4.57  inversions=0.125
+  dim=10  euclidean   stress=0.1279  spearman=0.844  K(C=0)=11.98  inversions=0.076
+  dim=10  hyperbolic  stress=0.1291  spearman=0.841  K(C=0)=10.05  inversions=0.078
+
+[C2] distance fitting on control graphs (dim=2)
+  balanced_tree_b3_h5  euc=0.2872  hyp=0.1729  (hyp-euc=-0.1143)
+  cycle_200            euc=0.1203  hyp=0.1227  (hyp-euc=+0.0024)
+  grid_16x16           euc=0.0966  hyp=0.0984  (hyp-euc=+0.0018)
+
+[D] few-shot NR-AhR prediction
+  dim=2  5+5 shot
+      tanimoto_baseline     AUC 0.696 +- 0.071   AP 0.261   (tau=10.0)
+      graph_shortest_path   AUC 0.626 +- 0.070   AP 0.208   (tau=0.5)
+      euclidean             AUC 0.618 +- 0.090   AP 0.188   (tau=10.0)
+      hyperbolic            AUC 0.580 +- 0.078   AP 0.163   (tau=10.0)
+  dim=2  10+10 shot
+      tanimoto_baseline     AUC 0.740 +- 0.049   AP 0.295   (tau=10.0)
+      graph_shortest_path   AUC 0.665 +- 0.049   AP 0.222   (tau=0.5)
+      euclidean             AUC 0.640 +- 0.076   AP 0.187   (tau=10.0)
+      hyperbolic            AUC 0.609 +- 0.055   AP 0.166   (tau=1.0)
+  dim=5  5+5 shot
+      tanimoto_baseline     AUC 0.696 +- 0.071   AP 0.261   (tau=10.0)
+      graph_shortest_path   AUC 0.626 +- 0.070   AP 0.208   (tau=0.5)
+      euclidean             AUC 0.616 +- 0.074   AP 0.191   (tau=0.5)
+      hyperbolic            AUC 0.615 +- 0.075   AP 0.188   (tau=1.0)
+  dim=5  10+10 shot
+      tanimoto_baseline     AUC 0.740 +- 0.049   AP 0.295   (tau=10.0)
+      graph_shortest_path   AUC 0.665 +- 0.049   AP 0.222   (tau=0.5)
+      euclidean             AUC 0.643 +- 0.054   AP 0.192   (tau=0.25)
+      hyperbolic            AUC 0.648 +- 0.056   AP 0.192   (tau=0.5)
+  dim=10  5+5 shot
+      tanimoto_baseline     AUC 0.696 +- 0.071   AP 0.261   (tau=10.0)
+      graph_shortest_path   AUC 0.626 +- 0.070   AP 0.208   (tau=0.5)
+      euclidean             AUC 0.618 +- 0.075   AP 0.199   (tau=0.25)
+      hyperbolic            AUC 0.619 +- 0.075   AP 0.200   (tau=0.5)
+  dim=10  10+10 shot
+      tanimoto_baseline     AUC 0.740 +- 0.049   AP 0.295   (tau=10.0)
+      graph_shortest_path   AUC 0.665 +- 0.049   AP 0.222   (tau=0.5)
+      euclidean             AUC 0.658 +- 0.051   AP 0.213   (tau=0.25)
+      hyperbolic            AUC 0.659 +- 0.051   AP 0.214   (tau=0.25)
+
+done in 373.4 s -> results
