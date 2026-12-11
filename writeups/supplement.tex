@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\arcosh}{arcosh}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dG}{d_{G}}
+
+\title{Euclidean and hyperbolic embeddings of a molecular similarity graph\\
+\large Conclusions and the proofs left out of the talk}
+\author{Yiqun Yin \\ \small MATH 8720, Curve Complex and Hierarchically
+Hyperbolic Spaces (Sara Maloni)}
+\date{Presentation of 3 December 2026 \quad$\cdot$\quad supplementary notes}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+These notes accompany my final presentation. Section~\ref{sec:summary} states
+what the talk concluded, with the numbers. The rest of the document contains the
+proofs that the talk displayed in its appendix slides but did not have time to
+go through: that a tree has $\delta = 0$ and that $\delta \le \diam/2$
+(Section~\ref{sec:delta}); that the definition of a quasi-isometric embedding is
+vacuous on a finite set, with an explicit witness (Section~\ref{sec:qi}); that
+the Poincar\'e metric has curvature $-1$ (Section~\ref{sec:curv}); and that a
+ternary tree admits no quasi-isometric embedding into $\R^n$
+(Section~\ref{sec:tree}). Section~\ref{sec:checks} records the numerical checks.
+Code and data: \url{https://github.com/y2y6q/hyperbolic-molecular-graphs}.
+\end{abstract}
+
+\section{The object, and what the talk concluded}\label{sec:summary}
+
+\paragraph{The object.} Five hundred molecules from the Tox21 data set are turned
+into a finite metric space with no chemistry in the loop. Each molecule $i$ is
+represented by the set $A_i$ of local substructures it contains (Morgan
+fingerprint, radius 2, folded into 2048 bits). Two molecules are compared by the
+Tanimoto, i.e.\ Jaccard, coefficient
+\[
+T(i,j) = \frac{|A_i \cap A_j|}{|A_i \cup A_j|} \in [0,1],
+\]
+each molecule is joined to its $k=5$ most similar neighbours, and $\dG$ is the
+shortest-path metric of the resulting graph $G$. The graph has $500$ vertices,
+$1837$ edges, mean degree $7.35$ and diameter $7$.
+
+\paragraph{The question.} A graph carries no coordinates. To do anything metric
+with it one must choose a target space and fit coordinates. The default is
+$\R^n$. The course suggests an alternative: hyperbolic space has exponential
+volume growth, so a tree-like graph that embeds into no $\R^n$ with bounded
+distortion embeds comfortably into $\mathbb{H}^2$
+(Section~\ref{sec:tree} proves the obstruction in the form I use). The talk asks
+whether a chemical similarity graph is the kind of object for which that
+argument bites.
+
+\paragraph{The three conjectures and their verdicts.}
+
+\begin{center}
+\begin{tabular}{@{}c p{5.5cm} p{5.6cm}@{}}
+\toprule
+ & Conjecture & Verdict \\
+\midrule
+C1 & $G$ is close to a tree. &
+\textbf{Does not hold.} $\delta/\diam = 0.357$, against $0.000$ for a tree and
+$0.433$ for a grid. \\[4pt]
+C2 & Hyperbolic space represents the metric of $G$ better than Euclidean space
+of the same dimension. &
+\textbf{Holds at low dimension.} Stress $0.207$ against $0.336$ at two
+coordinates; the gap closes by dimension $10$. \\[4pt]
+C3 & Better geometry gives better prediction. &
+\textbf{Does not hold.} At two coordinates the disk is the worst of four
+distances on both assays. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What makes this worth writing down.} C1 fails and C2 holds anyway, so
+the reason given for C2 was wrong even though C2 is true. Running the same fit on
+four graphs locates the correct predictor:
+
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+graph & $\delta/\diam$ & ball growth & stress(disk) $-$ stress(plane) \\
+\midrule
+ternary tree    & 0.000 & exponential & $-0.159 \pm 0.014$ \\
+\textbf{molecule graph} & \textbf{0.357} & \textbf{exponential} & $\mathbf{-0.129 \pm 0.009}$ \\
+$16 \times 16$ grid & 0.433 & $\sim r^2$ & $+0.002 \pm 0.001$ \\
+$200$-cycle     & 0.500 & $\sim r$    & $+0.004 \pm 0.001$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The $\delta$ ordering and the stress ordering disagree, and they disagree exactly
+on my graph: $\delta$ puts it beside the grid, stress puts it beside the tree.
+The quantity that sorts the four graphs correctly is the growth rate of balls.
+The molecule graph has $8.3$, $41.6$, $155.0$, $354.3$ vertices within distance
+$1,2,3,4$ of a vertex, which is exponential; the grid grows like $r^2$ and the
+cycle like $r$. The chain ``tree-like $\Rightarrow$ hyperbolic helps'' was never
+valid in either direction --- a path is a tree and grows linearly, and this graph
+grows exponentially without being tree-like. The operative hypothesis was always
+exponential growth, and $\delta$ was a poor proxy for it. This is a pattern
+across four graphs, not a theorem.
+
+\paragraph{Where the gain stops.} The advantage is confined to the metric. At two
+coordinates the disk improves the one quantity that averages over all pairs and
+improves none of the three that look at order or at near neighbours:
+
+\begin{center}
+\begin{tabular}{@{}lccl@{}}
+\toprule
+two coordinates & plane & disk & what it measures \\
+\midrule
+stress                     & 0.336 & \textbf{0.207} & error over all $124{,}750$ pairs \\
+Spearman $\rho$ with $\dG$ & \textbf{0.620} & 0.588 & monotone agreement over all pairs \\
+order inversion rate       & \textbf{0.207} & 0.224 & two random pairs ranked the wrong way \\
+ROC-AUC (SR-MMP)           & \textbf{0.607} & 0.564 & ranking of the nearest labelled molecules \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only $1837$ of the $124{,}750$ pairs are edges, that is $1.5\%$. Stress sums over
+all of them, so it is dominated by distant pairs, while the prediction reads only
+the nearest labelled molecules. The disk spends its freedom on exactly the pairs
+the prediction never looks at. The structural reason is activity cliffs: two
+molecules differing by one atom can differ completely in toxicity, and every
+distance here calls them close. No change of model space adds information the
+graph does not contain.
+
+\section{Gromov \texorpdfstring{$\delta$}{delta}: a tree gives $0$, and
+\texorpdfstring{$\delta \le \diam/2$}{delta <= diam/2}}\label{sec:delta}
+
+Definition 1.4 of the course notes quantifies over all geodesic triangles, which
+a $500 \times 500$ distance table cannot supply. I use the equivalent four-point
+condition (Bridson--Haefliger III.H.1.22), which needs only the table. For four
+points $a,b,c,d$ of a metric space form the three pair sums
+\[
+S_1 = d(a,b)+d(c,d), \qquad
+S_2 = d(a,c)+d(b,d), \qquad
+S_3 = d(a,d)+d(b,c),
+\]
+and set
+\[
+\delta_4(a,b,c,d) = \tfrac{1}{2}\bigl(S_{\max} - S_{\mathrm{mid}}\bigr),
+\qquad
+\delta = \sup_{a,b,c,d} \delta_4(a,b,c,d).
+\]
+The two lemmas below are what make the reported ratio $\delta/\diam$ readable:
+they put it in $[0,\tfrac12]$ with both ends attained.
+
+\begin{lemma}\label{lem:tree}
+If $X$ is a tree with the edge metric, then $\delta_4(a,b,c,d) = 0$ for all
+$a,b,c,d \in X$, hence $\delta(X)=0$.
+\end{lemma}
+
+\begin{proof}
+Four points of a tree span a subtree with at most two branch points. After
+relabelling we may assume the subtree is the configuration below: $a$ and $b$
+hang off one branch point $u$ at distances $p$ and $q$, while $c$ and $d$ hang off
+the other branch point $v$ at distances $r$ and $s$, and $m = d(u,v) \ge 0$ (the
+case $m=0$ is the degenerate star).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (0,0) -- (1.4,0);
+  \draw[thick] (0,0) -- (-0.8,0.6); \draw[thick] (0,0) -- (-0.8,-0.6);
+  \draw[thick] (1.4,0) -- (2.2,0.6); \draw[thick] (1.4,0) -- (2.2,-0.6);
+  \fill (0,0) circle (1.6pt); \node at (0.0,-0.28) {$u$};
+  \fill (1.4,0) circle (1.6pt); \node at (1.4,-0.28) {$v$};
+  \fill (-0.8,0.6) circle (1.6pt); \node at (-1.0,0.72) {$a$};
+  \fill (-0.8,-0.6) circle (1.6pt); \node at (-1.0,-0.74) {$b$};
+  \fill (2.2,0.6) circle (1.6pt); \node at (2.42,0.72) {$c$};
+  \fill (2.2,-0.6) circle (1.6pt); \node at (2.42,-0.74) {$d$};
+  \node at (0.7,0.2) {$m$};
+  \node at (-0.52,0.52) {$p$}; \node at (-0.52,-0.52) {$q$};
+  \node at (1.92,0.52) {$r$}; \node at (1.92,-0.52) {$s$};
+\end{tikzpicture}
+\end{center}
+
+In a tree the distance between two points is the length of the unique embedded
+path joining them, so
+\[
+\begin{aligned}
+S_1 &= d(a,b)+d(c,d) = (p+q)+(r+s) = p+q+r+s, \\
+S_2 &= d(a,c)+d(b,d) = (p+m+r)+(q+m+s) = p+q+r+s+2m, \\
+S_3 &= d(a,d)+d(b,c) = (p+m+s)+(q+m+r) = p+q+r+s+2m .
+\end{aligned}
+\]
+So $S_2 = S_3 \ge S_1$, giving $S_{\max} = S_{\mathrm{mid}}$ and
+$\delta_4 = 0$.
+\end{proof}
+
+\begin{remark}
+The computation says slightly more than the lemma. The gap
+$S_{\max} - S_{\min} = 2m$ recovers the length of the internal edge, so the
+four-point condition does not merely detect a tree, it reconstructs one. This is
+the quartet method of phylogenetics, which is a pleasant coincidence given that
+the data here are molecules.
+\end{remark}
+
+\begin{lemma}\label{lem:half}
+In any metric space $X$, $\delta_4(a,b,c,d) \le \tfrac12 \diam(X)$ for all
+$a,b,c,d$, hence $\delta(X) \le \tfrac12 \diam(X)$.
+\end{lemma}
+
+\begin{proof}
+Relabel the three pair sums so that $S_1 \ge S_2 \ge S_3$; then
+$2\delta_4 = S_1 - S_2$. Two applications of the triangle inequality give
+\[
+d(a,b) \le d(a,d)+d(d,b), \qquad d(c,d) \le d(c,a)+d(a,d),
+\]
+and adding them,
+\[
+S_1 \le d(a,c)+d(b,d) + 2\,d(a,d) = S_2 + 2\,d(a,d).
+\]
+Symmetrically, from $d(a,b) \le d(a,c)+d(c,b)$ and $d(c,d) \le d(c,b)+d(b,d)$,
+\[
+S_1 \le S_2 + 2\,d(b,c).
+\]
+Hence
+\[
+2\delta_4 = S_1 - S_2 \le 2\min\{d(a,d),\,d(b,c)\} \le d(a,d)+d(b,c) = S_3 .
+\]
+On the other hand $S_2 \ge S_3$ gives $2\delta_4 = S_1 - S_2 \le S_1 - S_3$.
+Adding the last two displays,
+\[
+4\delta_4 \le S_3 + (S_1 - S_3) = S_1 = d(a,b) + d(c,d) \le 2\diam(X),
+\]
+so $\delta_4 \le \tfrac12\diam(X)$.
+\end{proof}
+
+Both ends are attained: Lemma~\ref{lem:tree} gives $0$ for a tree, and the
+$200$-vertex cycle measures $0.500$. The molecule graph measures $0.357$.
+
+\begin{remark}[how the number was actually computed]
+$\binom{500}{4} \approx 2.57 \times 10^{9}$, which is too many quadruples to
+enumerate, so $\delta$ was estimated as the maximum over $296{,}346$ random
+quadruples. The reported value is therefore a \emph{lower} bound for the true
+$\delta$. Since the claim being tested is that the graph is far from a tree, a
+lower bound is the right side of the inequality to be on.
+\end{remark}
+
+\section{On a finite set every map is a quasi-isometric
+embedding}\label{sec:qi}
+
+The natural instrument from the course is Definition 1.13: a map
+$f : (X,d_X) \to (Y,d_Y)$ is a \emph{$(K,C)$-quasi-isometric embedding}, for
+$K \ge 1$ and $C \ge 0$, if
+\begin{equation}\label{eq:qi}
+\tfrac{1}{K}\,d_X(x_1,x_2) - C \ \le\ d_Y\bigl(f(x_1),f(x_2)\bigr) \ \le\
+K\,d_X(x_1,x_2) + C
+\qquad\text{for all } x_1,x_2 \in X .
+\end{equation}
+The obvious thing to try is to use \eqref{eq:qi} to decide whether the molecule
+graph embeds well into the disk. It cannot, for the following reason.
+
+\begin{proposition}\label{prop:vacuous}
+Let $X$ be a finite metric space and $f : X \to Y$ \emph{any} map into a metric
+space $Y$. Then $f$ is a $(1,C)$-quasi-isometric embedding, with
+$C = \max\{\diam X,\ \diam f(X)\}$.
+\end{proposition}
+
+\begin{proof}
+Both $\diam X$ and $\diam f(X)$ are finite because $X$ is finite, so $C$ is a
+well-defined real number. For any $x_1,x_2 \in X$, the upper bound of
+\eqref{eq:qi} with $K=1$ holds because
+\[
+d_Y\bigl(f(x_1),f(x_2)\bigr) \ \le\ \diam f(X) \ \le\ C \ \le\ d_X(x_1,x_2)+C ,
+\]
+and the lower bound holds because
+\[
+d_Y\bigl(f(x_1),f(x_2)\bigr) \ \ge\ 0 \ \ge\ d_X(x_1,x_2) - C ,
+\]
+the last step since $d_X(x_1,x_2) \le \diam X \le C$.
+\end{proof}
+
+So on my $500$ points the definition is satisfied by every map, including the
+constant map that collapses them to a point. It cannot rank two embeddings, and
+no statement of the form ``the graph is quasi-isometrically embedded in the
+disk'' carries information here.
+
+\paragraph{An explicit witness.} It is worth seeing that the definition tolerates
+not just a bad map but an order-reversing one. Let $G$ be the path
+$a - b - c - d$, so $\dG(a,b)=1$ and $\dG(a,d)=3$, and map it into the Poincar\'e
+disk by
+\[
+f(a)=(0,0),\quad f(b)=(0.8,\,0),\quad f(c)=(-0.45,\,0.45),\quad f(d)=(0.2,\,0).
+\]
+Then, with $d_\D$ as in Section~\ref{sec:curv},
+\[
+d_\D\bigl(f(a),f(d)\bigr) = 0.405 \ <\ d_\D\bigl(f(a),f(b)\bigr) = 2.197 ,
+\]
+so the pair that is three steps apart in $G$ is mapped closer together than the
+pair that is one step apart. By Proposition~\ref{prop:vacuous} this map still
+satisfies \eqref{eq:qi} with $K=1$ and $C = 2.60$.
+
+This is why the talk measures the \emph{size} of the error (stress) and the
+\emph{correctness of the order} (inversion rate, Spearman, AUC) rather than
+appealing to \eqref{eq:qi}, and why it claims nothing about quasi-isometry on
+finite data.
+
+\section{The Poincar\'e metric has curvature
+\texorpdfstring{$-1$}{-1}}\label{sec:curv}
+
+Let
+\[
+\D = \{\, z \in \R^2 : |z| < 1 \,\}, \qquad
+\lambda(z) = \frac{2}{1-|z|^2}, \qquad ds = \lambda(z)\,|dz| .
+\]
+
+\begin{proposition}
+The Gauss curvature of $(\D, ds)$ is identically $-1$.
+\end{proposition}
+
+\begin{proof}
+For a conformal metric $ds = \lambda\,|dz|$ on a planar domain the Gauss
+curvature is
+\[
+K = -\frac{1}{\lambda^2}\,\Delta \log \lambda .
+\]
+Here $\log \lambda = \log 2 - \log(1-|z|^2)$, and $\log 2$ is constant, so
+$\Delta \log \lambda = -\Delta \log(1-|z|^2)$ and
+$K = \frac{1}{\lambda^2}\Delta \log(1-|z|^2)$. Write $u = 1-x^2-y^2$. Then
+\[
+\partial_x \log u = \frac{-2x}{u}, \qquad
+\partial_x^2 \log u = \frac{-2u - 4x^2}{u^2},
+\]
+and symmetrically in $y$, so
+\[
+\Delta \log u = \frac{-4u - 4(x^2+y^2)}{u^2}
+= \frac{-4u - 4(1-u)}{u^2} = \frac{-4}{u^2}
+= \frac{-4}{(1-|z|^2)^2}.
+\]
+Therefore
+\[
+K = \frac{(1-|z|^2)^2}{4}\cdot\frac{-4}{(1-|z|^2)^2} = -1 . \qedhere
+\]
+\end{proof}
+
+Two consequences used in the talk. First, the boundary is infinitely far away:
+integrating $ds$ along a radius,
+\[
+d(0,r) = \int_0^r \frac{2\,dt}{1-t^2} = \log\frac{1+r}{1-r}
+\ \xrightarrow[\ r \to 1^- \ ]{}\ \infty .
+\]
+This is the entire argument that a bounded picture holds an unbounded geometry,
+and it is why the marks of equal hyperbolic spacing crowd towards the rim in the
+slide. Second, the distance between two points of the disk is available in
+closed form,
+\[
+d_\D(u,v) = \arcosh\!\left(1 + \frac{2|u-v|^2}{(1-|u|^2)(1-|v|^2)}\right),
+\]
+which is what makes gradient descent possible: the expression is differentiable
+in the coordinates, so the optimiser can be handed it directly. For five and ten
+coordinates the same conformal factor is used on the unit ball of $\R^n$.
+
+\begin{remark}
+In the fitted two-dimensional embedding, $64.6\%$ of the molecules end up beyond
+radius $0.999$. Coordinates that close to the boundary are exactly where a
+floating-point failure would show up, which is why the fit was repeated in double
+precision; see Section~\ref{sec:checks}.
+\end{remark}
+
+\section{A ternary tree does not embed into
+\texorpdfstring{$\R^n$}{R\textasciicircum n}}\label{sec:tree}
+
+This is the obstruction that motivates the whole question. It is the one genuine
+theorem in the talk, and it is asymptotic, so it motivates the experiments rather
+than deciding them.
+
+\begin{proposition}\label{prop:tree}
+Let $T$ be the rooted tree in which every vertex has exactly $3$ children, with
+the edge metric $d_T$. For no $n$ does there exist a map
+$f : V(T) \to \R^n$ and constants $K \ge 1$, $C \ge 0$ satisfying
+\eqref{eq:qi}.
+\end{proposition}
+
+\begin{proof}
+Suppose such $f, K, C$ exist. Put $s = \lceil K(C+1) \rceil$ and let $m > s$.
+
+There are $3^{\,m-s}$ vertices at depth $m-s$; in each of the subtrees they root,
+choose one vertex at depth $m$, and call the resulting set $V_m$, so
+$|V_m| = 3^{\,m-s}$.
+
+\emph{The chosen vertices are far apart in $T$.} Two distinct $x,y \in V_m$ lie
+in different subtrees rooted at depth $m-s$, so their nearest common ancestor has
+depth at most $m-s$, and therefore
+\[
+d_T(x,y) \ \ge\ 2\bigl(m - (m-s)\bigr) = 2s \ \ge\ s .
+\]
+
+\emph{Their images are $1$-separated.} By the lower bound of \eqref{eq:qi} and
+$s \ge K(C+1)$,
+\[
+\|f(x)-f(y)\| \ \ge\ \frac{1}{K}\,d_T(x,y) - C \ \ge\ \frac{s}{K} - C
+\ \ge\ (C+1) - C \ =\ 1 .
+\]
+
+\emph{Their images all lie in one ball.} Let $r_0$ be the root. Every $x \in V_m$
+has $d_T(r_0,x) = m$, so by the upper bound of \eqref{eq:qi},
+\[
+\|f(x) - f(r_0)\| \ \le\ Km + C ,
+\]
+that is, $f(V_m) \subset B\bigl(f(r_0),\,Km+C\bigr)$.
+
+\emph{Volume comparison.} The open balls of radius $\tfrac12$ centred at the
+points of $f(V_m)$ are pairwise disjoint, by $1$-separation, and each is
+contained in $B\bigl(f(r_0),\,Km+C+\tfrac12\bigr)$. Comparing Lebesgue measures
+and cancelling the volume $\omega_n$ of the unit ball,
+\[
+3^{\,m-s}\cdot\left(\tfrac12\right)^{n} \ \le\ \left(Km+C+\tfrac12\right)^{n},
+\qquad\text{i.e.}\qquad
+3^{\,m-s} \ \le\ \bigl(2Km+2C+1\bigr)^{n}.
+\]
+The left-hand side grows exponentially in $m$ and the right-hand side only
+polynomially, with $n$, $K$, $C$, $s$ all fixed. For $m$ large enough the
+inequality fails, a contradiction.
+\end{proof}
+
+The obstruction is volume growth, nothing else: exponentially many separated
+points cannot fit into a polynomially large ball. The same tree \emph{does} embed
+in the hyperbolic plane, by the standard construction that places the depth-$m$
+vertices on the circle of radius proportional to $m$, where there is exponentially
+much room.
+
+The statement is asymptotic, and my data is finite, where by
+Proposition~\ref{prop:vacuous} the definition is vacuous. So
+Proposition~\ref{prop:tree} is the reason to run the experiments, not a
+substitute for them.
+
+\section{Numerical checks}\label{sec:checks}
+
+Every number quoted in the talk is read from the saved experiment output; nothing
+is typed by hand. The checks below exist because the two-dimensional result is
+the one that could plausibly be an artefact.
+
+\begin{itemize}
+\item \textbf{Precision.} At two coordinates the gap stress(disk) $-$
+stress(plane) is $-0.1293$ in double precision against $-0.1296$ in single. Five
+random restarts in double precision give $-0.129 \pm 0.009$.
+
+\item \textbf{The graph does not hang on $k=5$.} For $k = 3, 5, 10, 20$ the graph
+is connected with $1119$, $1837$, $3611$, $7209$ edges and diameter $12$, $7$,
+$5$, $4$.
+
+\item \textbf{Control graphs.} Five restarts each:
+tree $-0.159 \pm 0.014$, grid $+0.002 \pm 0.001$, cycle $+0.004 \pm 0.001$.
+At ten coordinates the molecule graph gives $+0.0005 \pm 0.0003$, so the disk is
+reproducibly a shade \emph{worse} once the dimension is high enough.
+
+\item \textbf{Independent rerun.} Re-running the whole pipeline gives
+two-dimensional disk AUC $0.590$ against $0.607$ for the plane: different from
+the first run's $0.564$, still last of the four distances.
+
+\item \textbf{The few-shot comparison is matched.} The $200$ random support sets
+of $10$ actives and $10$ inactives are identical across all four distances, and
+the temperature $\tau$ is selected from the same $8$ values by the same
+procedure for each, so the comparison is between geometries and nothing else.
+\end{itemize}
+
+\paragraph{Limitations, stated as in the talk.} One way of building the graph,
+one assay family, one parameter-free predictor, at most ten coordinates;
+Section~\ref{sec:summary}'s growth claim is a pattern across four graphs and not
+a theorem; $\delta$ is estimated by sampling and so is a lower bound.
+
+\section*{References}
+
+\begin{enumerate}\itemsep2pt
+\item A.\ Wright, \emph{Lecture Notes, Math 797: Coarse Geometry and
+Teichm\"uller Theory}, \S1 (Definitions 1.4 and 1.13, Examples 1.7 and 1.10).
+\item M.\ Gromov, \emph{Hyperbolic groups}, in Essays in Group Theory, MSRI Publ.\
+8, 1987.
+\item M.\ Bridson and A.\ Haefliger, \emph{Metric Spaces of Non-Positive
+Curvature}, Springer, 1999, III.H.1.22.
+\item M.\ Nickel and D.\ Kiela, \emph{Poincar\'e embeddings for learning
+hierarchical representations}, NeurIPS 2017, arXiv:1705.08039.
+\item M.\ Levandowsky and D.\ Winter, \emph{Distance between sets}, Nature 234,
+1971.
+\item D.\ Rogers and M.\ Hahn, \emph{Extended-connectivity fingerprints},
+J.\ Chem.\ Inf.\ Model.\ 50, 2010.
+\item Z.\ Wu et al., \emph{MoleculeNet: a benchmark for molecular machine
+learning}, Chemical Science 9, 2018.
+\end{enumerate}
+
+\end{document}

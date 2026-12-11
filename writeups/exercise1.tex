@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newcommand{\XvY}{X \vee Y}
+
+\title{Optional Exercise 1:\\ the wedge of two hyperbolic spaces is hyperbolic}
+\author{Yiqun Yin \\ \small MATH 8720, Curve Complex and Hierarchically Hyperbolic Spaces}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Setup}
+
+Throughout, ``hyperbolic'' means Gromov hyperbolic in the slim-triangle sense
+(Definition 1.4 of the course notes): a geodesic space $Z$ is $\delta$-hyperbolic
+if for every geodesic triangle in $Z$, each side is contained in the
+$\delta$-neighbourhood of the union of the other two.
+
+Let $(X,d_X)$ and $(Y,d_Y)$ be geodesic metric spaces with basepoints
+$x_0 \in X$ and $y_0 \in Y$. The \emph{wedge} $\XvY$ is the quotient of the
+disjoint union $X \sqcup Y$ in which $x_0$ and $y_0$ are glued to a single point,
+which I will call $w$. Define $d$ on $\XvY$ by
+\[
+d(a,b) =
+\begin{cases}
+d_X(a,b), & a,b \in X,\\[2pt]
+d_Y(a,b), & a,b \in Y,\\[2pt]
+d_X(a,w) + d_Y(w,b), & a \in X,\ b \in Y .
+\end{cases}
+\]
+(The third line is forced: to get from one side to the other you have to pass
+through the glue point.)
+
+I should first check $d$ really is a metric, since the third case is the only
+place anything could go wrong. Symmetry and $d(a,b)=0 \Leftrightarrow a=b$ are
+clear. For the triangle inequality the only case worth writing down is
+$a,b \in X$ and $c \in Y$:
+\[
+d(a,c) + d(c,b) = \bigl(d_X(a,w) + d_Y(w,c)\bigr) + \bigl(d_Y(c,w) + d_X(w,b)\bigr)
+\ \ge\ d_X(a,w) + d_X(w,b) \ \ge\ d_X(a,b),
+\]
+using the triangle inequality in $X$ at the last step. The remaining cases are
+either the triangle inequality in $X$ or in $Y$, or the same computation with
+the roles swapped.
+
+$\XvY$ is geodesic: if $a,b$ lie in the same factor, take a geodesic there; if
+$a \in X$ and $b \in Y$, concatenate a geodesic $[a,w] \subset X$ with a geodesic
+$[w,b] \subset Y$, and by the definition of $d$ this concatenation has length
+exactly $d(a,b)$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[thick] (0,0) circle (1.15);
+  \draw[thick] (2.9,0) circle (1.15);
+  \fill (1.45,0) circle (2pt);
+  \node at (1.45,-0.42) {$w$};
+  \node at (-0.2,0) {$X$};
+  \node at (3.1,0) {$Y$};
+  \fill (-0.50,0.55) circle (1.6pt); \node at (-0.78,0.80) {$p$};
+  \fill (3.40,0.55) circle (1.6pt);  \node at (3.72,0.80) {$r$};
+  \draw[dashed] (-0.50,0.55) -- (1.45,0) -- (3.40,0.55);
+\end{tikzpicture}
+\end{center}
+
+\section*{Two small lemmas}
+
+The whole proof rests on the fact that the wedge point is a cut point, which the
+next two lemmas make precise.
+
+\begin{lemma}\label{lem:through-w}
+If $a \in X$ and $b \in Y$, then every geodesic from $a$ to $b$ passes through $w$.
+\end{lemma}
+
+\begin{proof}
+A geodesic from $a$ to $b$ is a path of length $d(a,b) = d_X(a,w) + d_Y(w,b)$,
+so it is continuous and its image is connected. The image meets $X$ (at $a$) and
+meets $Y$ (at $b$). In $\XvY$ the sets $X \setminus \{w\}$ and $Y \setminus \{w\}$
+are disjoint open sets, so a connected set meeting both must contain $w$.
+\end{proof}
+
+\begin{lemma}\label{lem:stays}
+If $a,b \in X$, then every geodesic from $a$ to $b$ is contained in $X$. The same
+holds with $Y$ in place of $X$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma$ be a geodesic from $a$ to $b$ and suppose some $c \in \gamma$ lies in
+$Y$. Since $c$ is on a geodesic, $d(a,c) + d(c,b) = d(a,b) = d_X(a,b)$. Expanding
+the left-hand side with the definition of $d$,
+\[
+\bigl(d_X(a,w) + d_Y(w,c)\bigr) + \bigl(d_Y(c,w) + d_X(w,b)\bigr) = d_X(a,b),
+\]
+that is,
+\[
+d_X(a,w) + d_X(w,b) + 2\,d_Y(w,c) = d_X(a,b) \ \le\ d_X(a,w) + d_X(w,b).
+\]
+Hence $2\,d_Y(w,c) \le 0$, so $d_Y(w,c) = 0$ and $c = w \in X$.
+\end{proof}
+
+I also need the standard fact that in a hyperbolic space two geodesics with the
+same endpoints are close. I state it for the case I use.
+
+\begin{lemma}\label{lem:two-geods}
+Let $Y$ be $\delta_2$-hyperbolic and let $\sigma_1, \sigma_2$ be geodesics in $Y$
+from $u$ to $v$. Then $\sigma_1 \subset N_{\delta_2}(\sigma_2)$.
+\end{lemma}
+
+\begin{proof}
+Apply slimness to the degenerate geodesic triangle with vertices $u, v, v$, whose
+sides are $\sigma_1$, $\sigma_2$ and the constant path at $v$. Slimness gives
+$\sigma_1 \subset N_{\delta_2}(\sigma_2 \cup \{v\})$, and $v \in \sigma_2$, so
+$\sigma_1 \subset N_{\delta_2}(\sigma_2)$.
+\end{proof}
+
+\section*{The statement}
+
+\begin{theorem}
+If $X$ is $\delta_1$-hyperbolic and $Y$ is $\delta_2$-hyperbolic, then $\XvY$ is
+$\delta$-hyperbolic with $\delta = \max(\delta_1,\delta_2)$.
+\end{theorem}
+
+\begin{proof}
+Write $\delta = \max(\delta_1,\delta_2)$ and let $T$ be a geodesic triangle in
+$\XvY$ with vertices $p,q,r$. Since $w$ belongs to both factors, we may assign
+each vertex to one factor, and up to relabelling there are only two cases.
+
+\medskip
+\noindent\textbf{Case 1: all three vertices lie in $X$.}
+By Lemma~\ref{lem:stays} all three sides lie in $X$, so $T$ is a geodesic triangle
+of $X$. The metric of $\XvY$ restricted to $X$ is $d_X$, so the $\delta_1$-slimness
+of $T$ in $X$ is exactly $\delta_1$-slimness in $\XvY$, and $\delta_1 \le \delta$.
+(The case of all three vertices in $Y$ is identical.)
+
+\medskip
+\noindent\textbf{Case 2: $p,q \in X$ and $r \in Y$.}
+By Lemma~\ref{lem:stays} the side $[p,q]$ lies in $X$. By
+Lemma~\ref{lem:through-w} the side $[p,r]$ passes through $w$, and since a
+subpath of a geodesic is a geodesic it splits as
+\[
+[p,r] = \alpha_1 \cup \sigma_1, \qquad
+\alpha_1 \text{ a geodesic } [p,w] \subset X, \quad
+\sigma_1 \text{ a geodesic } [w,r] \subset Y,
+\]
+and similarly $[q,r] = \alpha_2 \cup \sigma_2$ with $\alpha_2 = [q,w] \subset X$
+and $\sigma_2 = [w,r] \subset Y$. So the picture is: an honest geodesic triangle
+$\Delta = [p,q] \cup \alpha_1 \cup \alpha_2$ sitting inside $X$ with vertices
+$p, q, w$, together with two geodesics $\sigma_1, \sigma_2$ from $w$ to $r$
+inside $Y$.
+
+Now take any point $z$ on a side of $T$.
+
+\begin{itemize}
+\item If $z \in [p,q]$, then $z$ lies on a side of $\Delta$, so by
+$\delta_1$-slimness of $\Delta$ in $X$ there is a point within $\delta_1$ of $z$
+on $\alpha_1 \cup \alpha_2$. But $\alpha_1 \subset [p,r]$ and
+$\alpha_2 \subset [q,r]$, so $z$ is within $\delta_1 \le \delta$ of the union of
+the other two sides of $T$.
+
+\item If $z \in \alpha_1 \subset [p,r]$, the same argument applied to the side
+$\alpha_1$ of $\Delta$ puts $z$ within $\delta_1$ of $[p,q] \cup \alpha_2$, and
+again both of these sit inside sides of $T$. The case $z \in \alpha_2$ is the
+same.
+
+\item If $z \in \sigma_1 \subset [p,r]$, then by Lemma~\ref{lem:two-geods}
+applied in $Y$ to the two geodesics $\sigma_1, \sigma_2$ from $w$ to $r$, there
+is a point of $\sigma_2$ within $\delta_2$ of $z$. Since
+$\sigma_2 \subset [q,r]$, this gives what we want, with
+$\delta_2 \le \delta$. The case $z \in \sigma_2$ is the same.
+\end{itemize}
+
+Every point of every side of $T$ is covered by one of these bullets, so $T$ is
+$\delta$-slim. (The case $p,q \in Y$, $r \in X$ is the same with the roles of the
+two factors swapped.) Since $T$ was arbitrary, $\XvY$ is $\delta$-hyperbolic.
+\end{proof}
+
+\begin{remark}
+The point that cost me the most time is the one in the third bullet. My first
+attempt just said ``the two sides share the geodesic from $w$ to $r$'', which is
+not true: $[p,r]$ and $[q,r]$ are two separate geodesics of the triangle and
+nothing forces them to use the same path from $w$ to $r$ inside $Y$. They do
+share endpoints, though, and that is enough --- which is why
+Lemma~\ref{lem:two-geods} is in here.
+
+I did not try to optimise the constant. $\max(\delta_1,\delta_2)$ is what falls
+out of the argument, and it is clearly sharp, since $X$ and $Y$ both sit
+isometrically inside $\XvY$ and so the wedge cannot be more hyperbolic than its
+worse factor.
+\end{remark}
+
+\end{document}

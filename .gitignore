@@ -27,3 +27,14 @@ old/
 # Scratch
 _chk.txt
 *.bak
+
+# LaTeX build artefacts
+writeups/*.aux
+writeups/*.log
+writeups/*.out
+writeups/*.synctex.gz
+
+# Course admin notes: classmates names, instructor email, my own submission status.
+# Local only, never push to a public repo.
+COURSE_WRAPUP.md
+peer-review-template.md
