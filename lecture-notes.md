@@ -3,9 +3,12 @@
 
 **Yiqun Yin** · MATH 8720, *Curve Complex and Hierarchically Hyperbolic Spaces* · University of Virginia · December 2026
 
-Accompanying notes for the final presentation of 3 December 2026. These contain the
-derivations and proofs that the talk states without proof, the full experimental
-configuration, and the numbers behind every figure.
+Accompanying notes for the final presentation of 3 December 2026. They follow the
+order of the talk and contain the derivations and proofs it states without proof,
+the full experimental configuration, and the numbers behind every figure.
+
+Code, data and the scripts that regenerate every number:
+<https://github.com/y2y6q/hyperbolic-molecular-graphs>
 
 ---
 
@@ -39,15 +42,15 @@ The gap between (2) and (3) is the point of the project.
 
 ---
 
-## 1. Notation and the construction
+## 1. The pipeline of this project, end to end
 
-### 1.1 Molecules as graphs
+### 1.1 A molecule is already a graph
 
 A molecule is a finite labelled graph: vertices are atoms labelled by element, edges
 are covalent bonds labelled by bond order. No three-dimensional conformation, energy,
 or quantum-chemical quantity enters anywhere below.
 
-### 1.2 Morgan fingerprints
+### 1.2 Step 1 of the pipeline: molecules into features
 
 Fix a radius bound $r_{\max}=2$. For each atom $v$ of a molecule $m$ and each
 $r \le r_{\max}$, let $N_r(v)$ be the subgraph induced on the ball of radius $r$
@@ -59,7 +62,7 @@ So $A_m$ is a set of bits recording which local substructures occur in $m$. This
 purely combinatorial invariant of the labelled graph. (Implementation: RDKit
 `GetMorganFingerprintAsBitVect`, radius 2, 2048 bits.)
 
-### 1.3 Tanimoto similarity
+### 1.3 Step 2 of the pipeline: features into a similarity
 
 For molecules $i,j$,
 
@@ -69,7 +72,7 @@ the Jaccard index on bit sets. $T=1$ means identical substructure profiles; $T=0
 means no shared local environment. Two unrelated drug-like molecules typically sit
 near $0.1$, which is what makes a $k$-nearest-neighbour graph non-vacuous.
 
-### 1.4 The relation graph
+### 1.4 Step 3 of the pipeline: similarity into a graph
 
 Let $M$ be a finite set of molecules, $|M| = n$. Build $G=(V,E)$ with $V = M$ — **one
 vertex per whole molecule, not per atom** — and join $i$ to each of the $k$ molecules
@@ -82,11 +85,33 @@ Three warnings, because all three are easy to get wrong:
 - $d_G$ is not a physical distance between molecules;
 - $d_G$ is only finite within a component, so all analysis stays inside one.
 
+### 1.5 The three conjectures, and the experiment for each
+
+Everything below is organised around three statements made before any of it was
+run, and one experiment for each.
+
+**C1. The graph is close to a tree.** Tested in §2.4. **Does not hold:**
+$\hat\delta/\operatorname{diam} = 0.357$, against $0.000$ for a tree and
+$0.433$ for a square grid.
+
+**C2. Hyperbolic space represents $d_G$ better than Euclidean space of the same
+dimension.** Tested in §5.2. **Holds, and only at low dimension:** stress
+$0.2069$ against $0.3365$ at two coordinates, with the gap closed entirely by
+dimension 10.
+
+**C3. A better metric fit gives a better prediction.** Tested in §7.2.
+**Does not hold:** at two coordinates the Poincaré embedding is the worst of
+the four distances, on both assays.
+
+C1 fails and C2 holds anyway, so the reason I gave for C2 was wrong even though
+C2 itself is true. §6 runs the same fit on four control graphs to find the
+reason that does work, and §7.3 explains why C2 does not carry C3.
+
 ---
 
-## 2. Tree-likeness
+## 2. Gromov's $\delta$, and Experiment 1: the graph is not a tree
 
-### 2.1 Two definitions
+### 2.1 Tool 2: Gromov's $\delta$, in two definitions
 
 **Definition 2.1 (thin triangles; course Definition 1.4).** A geodesic metric space
 $X$ is *$\delta$-hyperbolic* if for every geodesic triangle with sides
@@ -106,7 +131,7 @@ are not. The two definitions are equivalent for geodesic spaces up to a universa
 multiplicative constant (Bridson–Haefliger III.H.1.17); the division by $2$ is the
 normalisation that aligns them.
 
-### 2.2 Trees are $0$-hyperbolic
+### 2.2 A tree gives $\delta = 0$
 
 **Proposition 2.3.** Let $T$ be a tree with the path metric. Then $\delta_4 \equiv 0$;
 equivalently, among $S_1,S_2,S_3$ the two largest are equal.
@@ -128,7 +153,7 @@ The converse also holds (a metric with $\delta_4 \equiv 0$ embeds isometrically 
 tree), which is why the four-point condition deserves to be read as "how far from a
 tree metric".
 
-### 2.3 Estimating $\delta$
+### 2.3 How $\delta$ was actually computed
 
 Exact evaluation is $O(n^4)$. We sample $N$ quadruples uniformly without
 replacement-in-quadruple and report
@@ -138,7 +163,7 @@ since $\delta$ scales with the graph and raw values are not comparable across gr
 $N = 3\times10^5$ throughout; the balanced tree returns exactly $0.000$, which is the
 validation of the estimator.
 
-### 2.4 Measured
+### 2.4 Experiment 1: the graph is not a tree
 
 | graph | $\hat\delta_{\max}$ | diameter | $\hat\delta/\mathrm{diam}$ | fraction with $\delta_4=0$ |
 |---|---|---|---|---|
@@ -153,13 +178,13 @@ much here. §5 shows that it does, and §6 explains why the hypothesis was the w
 
 ---
 
-## 3. The two model spaces
+## 3. Which space do the coordinates go in
 
-### 3.1 Euclidean
+### 3.1 The Euclidean plane
 
 $\mathbb{R}^d$ with $d_E(u,v) = \lVert u-v\rVert_2$.
 
-### 3.2 The Poincaré ball
+### 3.2 Tool 1: the Poincaré disk
 
 Let $B^d = \{z \in \mathbb{R}^d : \lVert z\rVert < 1\}$ carry the conformal metric
 $$g_z \;=\; \left(\frac{2}{1-\lVert z\rVert^2}\right)^{\!2} g^{E},
@@ -180,7 +205,7 @@ using $\cosh 2t = \dfrac{1+\tanh^2 t}{1-\tanh^2 t}$.
 Geodesics are the diameters together with the circular arcs meeting $\partial B^d$
 orthogonally. The boundary sphere is not part of the space.
 
-### 3.3 Why curvature should buy anything: volume
+### 3.3 The motivation for trying hyperbolic space: volume
 
 In $\mathbb{H}^2$ with curvature $-1$, the circle and disc of radius $r$ satisfy
 $$\lvert \partial B_r\rvert = 2\pi\sinh r, \qquad \lvert B_r\rvert = 2\pi(\cosh r - 1) \;\sim\; \pi e^{r},$$
@@ -229,7 +254,7 @@ needs $m$ large — and my data is a set of 500 points, on which the definition 
 is satisfied by every map (§4.1). It motivates the experiments; it does not decide
 them.
 
-### 3.4 External calibration
+### 3.4 External calibration: WordNet
 
 Nickel and Kiela (NeurIPS 2017) embedded the WordNet noun hierarchy (82,115 nouns,
 743,241 hypernymy edges) and report reconstruction MAP:
@@ -246,9 +271,9 @@ rather than an expectation.
 
 ---
 
-## 4. What can and cannot be claimed about an embedding
+## 4. Tool 3: stress, and why I do not use quasi-isometry
 
-### 4.1 Quasi-isometric embeddings, and why the definition is empty here
+### 4.1 Why I do not use quasi-isometry
 
 **Definition 4.1 (course Definition 1.13).** $f:(X,d_X)\to(Y,d_Y)$ is a
 *$(K,C)$-quasi-isometric embedding* if for all $i,j \in X$,
@@ -284,7 +309,7 @@ $K_0$ is a number, comparable between the two geometries. We also report the
 $d_G(a,b) < d_G(c,e)$ while $s\,d_M(z_a,z_b) > s\,d_M(z_c,z_e)$. That quantity turns
 out to matter more downstream than $K_0$ does.
 
-### 4.3 Stress, and why the scale must be free
+### 4.3 Tool 3: stress, and why the scale must be free
 
 Fix a set $P$ of vertex pairs, used identically by both geometries. Define
 $$\operatorname{Stress} \;=\; \min_{s>0} \sqrt{\frac{\sum_{(i,j)\in P}\bigl[s\,d_M(z_i,z_j)-d_G(i,j)\bigr]^2}{\sum_{(i,j)\in P} d_G(i,j)^2}}.$$
@@ -320,7 +345,7 @@ the same dimension, the same pair set, the same optimiser and the same step coun
 
 ---
 
-## 5. The fitting experiment
+## 5. Experiment 2: the disk wins in two dimensions
 
 ### 5.1 Configuration
 
@@ -377,7 +402,7 @@ Three observations.
    hyperbolic embedding is metrically better but not ordinally better. §7 shows this
    is exactly what the prediction experiment goes on to find.
 
-### 5.3 Numerical verification
+### 5.3 The checks behind the numbers
 
 At dimension 2 the fitted hyperbolic points crowd the boundary: median
 $\lVert z\rVert = 0.9994$, with 65% beyond $0.999$. There $1-\lVert z\rVert^2 \sim 10^{-3}$
@@ -397,7 +422,7 @@ hyperbolic space actually has its volume.
 
 ---
 
-## 6. The control experiment, and a correction to the hypothesis
+## 6. Experiment 3: the gain does not follow $\delta$
 
 Fit both geometries, at dimension 2 and with an identical budget, to four graphs
 spanning the range of $\delta$. A single fit is not stable enough to quote — see §9 —
@@ -426,7 +451,7 @@ is not an artefact of a lucky start.
 closer to the grid ($0.433$) than to the tree ($0.000$), yet it behaves like the tree.
 Tree-likeness is not the variable that explains the stress column.
 
-### 6.1 Volume growth is the variable that works
+### 6.1 Experiment 3, continued: the gain follows ball growth
 
 Let $\lvert B_r\rvert$ denote the mean, over all centres, of the number of vertices
 within distance $r$.
@@ -459,9 +484,9 @@ support, stated as such.
 
 ---
 
-## 7. Does it help prediction?
+## 7. Experiment 4: no better prediction
 
-### 7.1 The predictor
+### 7.1 Step 4 of the pipeline: distances into a score
 
 Let $S \subset V$ be a small *support set* whose labels $y_i \in \{0,1\}$ are visible,
 and let $q \notin S$ be a *query* whose label is never used. Predict
@@ -521,7 +546,7 @@ And both embeddings lose to the raw Tanimoto similarity. Passing through a graph
 then through a low-dimensional embedding is a lossy operation, and here the loss costs
 more than the geometry gains.
 
-### 7.3 Why a better fit is not a better prediction
+### 7.3 Why the gain does not reach the prediction
 
 Two reasons, one measured and one structural.
 
@@ -543,7 +568,7 @@ not by the choice of model space in §3.
 
 ---
 
-## 8. Conclusions
+## 8. Conclusion: the gain stops at the geometry
 
 **Supported by the experiments.**
 
