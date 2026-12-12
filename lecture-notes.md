@@ -1,5 +1,5 @@
-# Coarse geometry of molecular similarity graphs
-## Euclidean versus hyperbolic embeddings
+# Euclidean and hyperbolic embeddings of a molecular similarity graph
+## Metric fit, ball growth and few-shot toxicity prediction on 500 Tox21 molecules
 
 **Yiqun Yin** · MATH 8720, *Curve Complex and Hierarchically Hyperbolic Spaces* · University of Virginia · December 2026
 
