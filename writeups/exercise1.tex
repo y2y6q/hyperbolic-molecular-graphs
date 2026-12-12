@@ -184,17 +184,26 @@ two factors swapped.) Since $T$ was arbitrary, $\XvY$ is $\delta$-hyperbolic.
 \end{proof}
 
 \begin{remark}
-The point that cost me the most time is the one in the third bullet. My first
-attempt just said ``the two sides share the geodesic from $w$ to $r$'', which is
-not true: $[p,r]$ and $[q,r]$ are two separate geodesics of the triangle and
-nothing forces them to use the same path from $w$ to $r$ inside $Y$. They do
-share endpoints, though, and that is enough --- which is why
-Lemma~\ref{lem:two-geods} is in here.
+The step that needs care is the one in the third bullet. It is tempting to say
+that the two sides simply share the geodesic from $w$ to $r$, but that is false:
+$[p,r]$ and $[q,r]$ are two separate geodesics of the triangle, and nothing
+forces them to use the same path from $w$ to $r$ inside $Y$. They do share
+endpoints, and that is enough --- which is why Lemma~\ref{lem:two-geods} is here.
 
 I did not try to optimise the constant. $\max(\delta_1,\delta_2)$ is what falls
-out of the argument, and it is clearly sharp, since $X$ and $Y$ both sit
-isometrically inside $\XvY$ and so the wedge cannot be more hyperbolic than its
-worse factor.
+out of the argument, and it is sharp, since $X$ and $Y$ both sit isometrically
+inside $\XvY$ and so the wedge cannot be more hyperbolic than its worse factor.
 \end{remark}
+
+
+\section*{AI use}
+
+I used a large language model (Anthropic's Claude) on this exercise. I chose the
+problem from the course list. Claude drafted the write-up: the metric on the
+wedge and the check that it is one, the two lemmas about the wedge point being a
+cut point, the standard lemma on two geodesics with the same endpoints, and the
+case analysis in the proof of the theorem. I worked through each step against the
+definition of $\delta$-hyperbolicity used in the course and rewrote the parts I
+did not follow. The \LaTeX{} was produced with Claude and compiled locally.
 
 \end{document}
