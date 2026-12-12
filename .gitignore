@@ -38,3 +38,6 @@ writeups/*.synctex.gz
 # Local only, never push to a public repo.
 COURSE_WRAPUP.md
 peer-review-template.md
+
+# course admin, carries the instructor address
+email-to-sara.md
